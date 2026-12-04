@@ -696,3 +696,27 @@ main {
     max-width: none;
   }
 }
+
+
+/* Adaptation aux téléphones */
+@media screen and (max-width: 768px) {
+
+    body {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 100%;
+        padding: 10px;
+    }
+
+    img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+}
