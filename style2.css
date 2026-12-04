@@ -1,0 +1,698 @@
+/* Toutes les sections sont cachées */
+section {
+	display: none;
+}
+
+/* L'accueil est visible par défaut */
+#accueil {
+	display: block;
+}
+
+/* Si un autre onglet est ciblé, l'accueil disparaît */
+main:has(section:target:not(#accueil)) #accueil {
+	display: none;
+}
+
+/* L'onglet cliqué s'affiche */
+section:target {
+	display: block;
+}
+
+/* ---------- Base de la page ---------- */
+body {
+	margin: 0;
+	font-family: Avenir Next, "Avenir Next", serif;
+	line-height: 1.7;
+	color: #2b2b2b;
+	background-color: #f4efe6; /* beige papier ancien */
+}
+
+/* ---------- Menu de navigation ---------- */
+.menu {
+	display: flex;
+	justify-content: center;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 16px;
+	background-color: #7a1f1f; /* rouge sombre */
+	position: static;
+}
+
+.menu a {
+	color: #f4efe6;
+	text-decoration: none;
+	padding: 8px 16px;
+	border-radius: 6px;
+	transition: background-color 0.2s;
+}
+
+.menu a:hover {
+	background-color: #a83232;
+}
+
+/* ---------- Contenu ---------- */
+main {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+section {
+    display: none;
+    background-color: transparent;
+    padding: 30px 40px;
+    border-radius: 0;
+    box-shadow: none;
+    border-top: none;
+}
+
+h1, h2 {
+	color: #7a1f1f;
+	margin-top: 0;
+}
+
+h1 {
+	font-size: 2.4rem;
+	text-align: center;
+}
+
+/* ---------- Système d'onglets ---------- */
+#accueil {
+	display: block;
+}
+
+main:has(section:target:not(#accueil)) #accueil {
+	display: none;
+}
+
+section:target {
+	display: block;
+	animation: apparition 0.4s ease;
+}
+
+@keyframes apparition {
+	from { opacity: 0; transform: translateY(10px); }
+	to   { opacity: 1; transform: translateY(0); }
+}
+
+.images {
+	display: flex;
+	justify-content: center;
+	gap: 20px;
+}
+
+.images img {
+	width: 25%;
+	height: auto;
+}
+
+.dates {
+	text-align: center;
+	font-size: 1.4rem;
+	font-style: italic;
+	color: #a83232;
+}
+
+.images figure {
+	width: 40%;
+	margin: 0;
+	text-align: center;
+}
+
+.images figure img {
+	width: 100%;
+	height: auto;
+}
+
+.images figcaption {
+	font-size: 0.9rem;
+	font-style: italic;
+	color: #555;
+	margin-top: 8px;
+}
+
+textarea {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 10px;
+	border: 2px solid #7a1f1f;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: 1rem;
+}
+
+.video {
+	margin: 20px 0;
+}
+
+.video iframe {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	border: none;
+	border-radius: 8px;
+}
+
+.images figure.figure-grande {
+	width: 200%;
+}
+
+section.section-large {
+	margin-left: -350px;
+	margin-right: -350px;
+
+}
+.info {
+    position: relative;
+    cursor: pointer;
+    color: black;
+    text-decoration: underline;
+}
+
+.tooltip {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 12px);
+    transform: translateY(-50%);
+
+    width: 800px;
+    padding: 15px;
+
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+
+    z-index: 1000;
+
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+}
+
+.info:hover .tooltip {
+    display: flex !important;
+}
+
+.tooltip-text {
+	font-size: 15px !important;
+	font-family: Avenir Next, "Avenir Next", serif;
+	line-height: 1.5 !important;
+	text-align: justify !important;
+    flex: 1;
+    min-width: 0;
+    display: block;
+}
+
+.tooltip img {
+    float: none !important;
+    position: static !important;
+    display: block;
+    width: 140px;
+    height: 180px;
+    object-fit: cover;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+/* Bulle José A. PDR. */
+.tooltip-rivera {
+    width: 700px;
+}
+/* Bandeau photographique */
+.bandeau {
+    width: 100vw;
+    max-width: 100vw;
+    height: 500px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.bandeau img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    margin-top: 0; 
+}
+
+/* Pied de page */
+html, body {
+	min-height: 100%;
+	margin: 0;
+}
+
+body {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+main {
+	flex: 1;
+}
+
+.pied-page {
+    width: 100%;
+    background-color: #800020;
+    color: white;
+    padding: 35px 0 15px;
+    margin-top: auto;
+}
+
+.footer-contenu {
+    display: flex;
+    justify-content: space-around;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    gap: 30px;
+}
+
+.footer-contenu div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-contenu h3 {
+    font-size: 17px;
+}
+
+.footer-contenu a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-contenu a:hover {
+    text-decoration: underline;
+}
+
+.footer-bas {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.3);
+    margin-top: 25px;
+    padding-top: 15px;
+    font-size: 12px;
+}
+
+/* Drapeaux inicio */ 
+.drapeaux {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.images figure img {
+    width: 220px;
+    height: 140px;
+    object-fit: contain;
+    display: block;
+}
+
+.images figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.images figure img {
+    margin: 0 auto;
+}
+
+.images figure figcaption {
+    text-align: center;
+}
+
+/* Bandeau accueil 2 */
+#accueil {
+	 margin-top: 0;
+    padding-top: 0;
+}
+
+#accueil .bandeau {
+	 margin-top: 0;
+    padding-top: 0;
+}
+
+
+/* Bandeau Madrid - Situation actuelle */
+#situacion-actual {
+    padding-top: 0;
+}
+
+#personajes-importantes {
+	padding-top: 0;
+}
+
+#los-partidos-políticos {
+	padding-top: 0;
+}
+
+#contexto-previo {
+	padding-top: 0;
+}
+
+.bandeau-madrid-actuel {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 700px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.bandeau-madrid-actuel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+}
+
+.image-balance-final img {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	margin-top: 0;
+}
+
+.carte-mentale img {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	width: 70%;
+	height: auto;
+	margin: 10 auto;
+}
+
+.carte-mentale figcaption {
+	text-align: center;
+	margin-top: 8px;
+	font-style: italic;
+}
+
+/* Cadre autour page acceuil */
+.cadre-introduction {
+    border: 2px solid #762b38;
+    padding: 30px;
+    margin: 30px auto;
+    width: 85%;
+    text-align: center;
+    border-radius: 8px;
+}
+
+.cadre-introduction h1 {
+    color: #762b38;
+}
+
+.drapeaux {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 30px;
+}
+
+.drapeaux img {
+    width: 200px;
+    height: auto;
+}
+
+/* Image Bandos */
+.GCD img {
+	display: block;
+	margin-left: auto;
+	margin-right: auto;
+	width: 70%;
+	height: auto;
+	margin: 10 auto;
+}
+
+/* Images partidos */
+.partido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin: 25px 0;
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.partido-texto {
+    flex: 1;
+}
+
+.partido-texto h4 {
+    color: #762b38;
+    margin-bottom: 8px;
+}
+
+.partido-texto p {
+    margin: 0;
+}
+
+.partido-imagen {
+    width: 180px;
+    height: 110px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.simbolo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #762b38;
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    width: 180px;
+    height: 110px;
+}
+
+/* Bandeau balance */
+#balance-final {
+    padding-top: 0;
+}
+
+.bandeau-madrid-actuel-2 {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    height: 500px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+.bandeau-madrid-actuel-2 img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* Image Falangiste */
+.falange img {
+   display: block;
+	margin-left: auto;
+	margin-right: auto;
+	width: 70%;
+	height: auto;
+	margin: 10 auto;
+}
+
+.falange figcaption {
+	text-align: center;
+	margin-top: 8px;
+	font-style: italic;
+}
+
+/* Image VDLC */
+.VDLC img {
+   display: block;
+	margin-left: auto;
+	margin-right: auto;
+	width: 70%;
+	height: auto;
+	margin: 10 auto;
+}
+
+.VDLC figcaption {
+	text-align: center;
+	margin-top: 8px;
+	font-style: italic;
+}
+
+/* CARTE GOOGLE MAPS */
+
+.google-map {
+    width: 85%;
+    height: 500px;
+    margin: 30px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #ccc;
+}
+
+.google-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+#carte-interactive p {
+	text-align: center; 
+	font-style: italic;
+}
+
+/* Cronología */
+.timeline,
+.timeline *,
+.timeline *::before,
+.timeline *::after {
+  box-sizing: border-box;
+}
+
+.timeline {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px;
+  font-family: Arial, sans-serif;
+  color: #20243a;
+  background: #f5f6fa;
+}
+
+.timeline h1 {
+  margin-bottom: 40px;
+  text-align: center;
+  color: #343a78;
+}
+
+.timeline .frise {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Ligne centrale */
+.timeline .frise::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: #c8cbed;
+  transform: translateX(-50%);
+}
+
+.timeline .evenement {
+  position: relative;
+  width: 50%;
+  padding: 0 40px 36px;
+}
+
+.timeline .evenement:nth-child(odd) {
+  left: 0;
+  text-align: right;
+}
+
+.timeline .evenement:nth-child(even) {
+  left: 50%;
+  text-align: left;
+}
+
+/* Point sur la ligne */
+.timeline .evenement::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  width: 16px;
+  height: 16px;
+  border: 4px solid #f5f6fa;
+  border-radius: 50%;
+  background: #686fd1;
+  box-shadow: 0 0 0 2px #686fd1;
+}
+
+.timeline .evenement:nth-child(odd)::before {
+  right: -10px;
+}
+
+.timeline .evenement:nth-child(even)::before {
+  left: -10px;
+}
+
+.timeline .carte {
+  display: inline-block;
+  max-width: 360px;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 4px 16px rgb(30 35 80 / 10%);
+}
+
+.timeline .date {
+  margin: 0 0 8px;
+  color: #686fd1;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.timeline .carte h2 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.timeline .carte p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Affichage sur téléphone */
+@media (max-width: 600px) {
+  .timeline {
+    padding: 32px 16px;
+  }
+
+  .timeline .frise::before {
+    left: 10px;
+  }
+
+  .timeline .evenement,
+  .timeline .evenement:nth-child(even) {
+    left: 0;
+    width: 100%;
+    padding: 0 0 28px 38px;
+    text-align: left;
+  }
+
+  .timeline .evenement:nth-child(odd)::before,
+  .timeline .evenement:nth-child(even)::before {
+    left: 1px;
+    right: auto;
+  }
+
+  .timeline .carte {
+    display: block;
+    max-width: none;
+  }
+}
